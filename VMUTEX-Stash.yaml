@@ -1,3 +1,4 @@
+#SUBSCRIBED https://raw.githubusercontent.com/EchoLunar/stash/refs/heads/main/VMUTEX-Stash.yaml
 # Stash 远程主配置：规则、分组、DNS、代理集缓存及规则集都在本文件维护。
 # 安装 VMUTEX.stoverride，在覆写参数中填写两个订阅地址后再启动连接。
 # 更新此主配置不会改动独立保存于覆写参数中的私人订阅地址。
@@ -40,12 +41,22 @@ dns:
     # 阿里 DoH 直连；单上游避免并发解析结果在服务商之间切换。
     - https://dns.alidns.com/dns-query
 
-  # 仅将私有域名交给当前网络的系统 DNS。
   nameserver-policy:
     # MetaCubeX 私有域名集，如 .local、.lan、home.arpa。
     'rule-set:PrivateDomain':
       # 私有名称交给当前网络的系统 DNS，不送到公共 DoH。
       - system
+      # 国内域名使用系统 DNS
+    'rule-set:ChinaDomain':
+      - system
+
+# iPhone 通过 Stash 加入自建 Headscale，使用默认自动路由。
+proxies:
+  - name: Headscale
+    type: tailscale
+    hostname: iphone
+    control-url: https://headscale.5202323.xyz
+
 
 # 代理集的地址由参数化覆写注入；这里仅定义缓存路径和更新周期。
 proxy-providers:
